@@ -1,0 +1,137 @@
+/* Overlay-only styles (transparent for OBS) */
+:root{
+  --o-bg: rgba(0,0,0,.22);
+  --o-bg2: rgba(0,0,0,.35);
+  --o-border: rgba(255,255,255,.16);
+  --o-text: rgba(234,246,255,.95);
+  --o-muted: rgba(234,246,255,.72);
+  --o-gold: rgba(255,209,102,.95);
+  --o-pink: rgba(255,77,109,.95);
+}
+
+.overlayRoot{
+  width:100vw;
+  height:100vh;
+  background: transparent;
+  pointer-events:none;
+  position:relative;
+  overflow:hidden;
+}
+
+.overlayBatik{
+  position:absolute;
+  inset:-60px;
+  opacity:.12;
+  background-image:
+    radial-gradient(circle at 10px 10px, rgba(255,255,255,.18) 2px, transparent 3px),
+    radial-gradient(circle at 30px 30px, rgba(255,255,255,.10) 2px, transparent 3px),
+    radial-gradient(circle at 50px 10px, rgba(255,255,255,.08) 2px, transparent 3px);
+  background-size: 60px 60px;
+  transform: rotate(-10deg);
+}
+
+.overlayCard{
+  border-radius:18px;
+  border:1px solid var(--o-border);
+  background: var(--o-bg);
+  backdrop-filter: blur(10px);
+  color: var(--o-text);
+  box-shadow: 0 20px 70px rgba(0,0,0,.35);
+}
+
+.overlayFrame{
+  position:absolute;
+  inset:0;
+  border-radius:18px;
+  pointer-events:none;
+  background:
+    radial-gradient(600px 200px at 20% 0%, rgba(255,209,102,.20), transparent 60%),
+    radial-gradient(600px 200px at 80% 0%, rgba(255,77,109,.16), transparent 60%);
+  mix-blend-mode: screen;
+  opacity:.65;
+}
+
+.overlayTitle{
+  font-weight:950;
+  letter-spacing:.2px;
+}
+
+.overlayTiny{
+  font-size:12px;
+  color: var(--o-muted);
+  font-weight:700;
+}
+
+.overlayRow{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:12px;
+}
+
+.overlayTimer{
+  font-size:46px;
+  font-weight:980;
+  line-height:1;
+  letter-spacing:.6px;
+}
+
+.overlayBadge{
+  display:inline-flex;
+  gap:8px;
+  align-items:center;
+  padding:8px 10px;
+  border-radius:999px;
+  border:1px solid rgba(255,255,255,.12);
+  background: rgba(0,0,0,.18);
+  font-size:12px;
+  font-weight:850;
+}
+
+.pulseDanger{
+  animation: pulseDanger 1s infinite ease-in-out;
+  border-color: rgba(255,77,109,.55)!important;
+  box-shadow: 0 0 0 4px rgba(255,77,109,.09);
+}
+@keyframes pulseDanger{
+  0%{ transform: translateY(0); }
+  50%{ transform: translateY(-1px); }
+  100%{ transform: translateY(0); }
+}
+
+.countdownBig{
+  font-size:72px;
+  font-weight:1000;
+  text-shadow: 0 18px 60px rgba(0,0,0,.55);
+}
+.countdownPop{
+  animation: pop 0.25s ease-out;
+}
+@keyframes pop{
+  from{ transform: scale(.92); opacity:.65; }
+  to{ transform: scale(1); opacity:1; }
+}
+
+.overlayListItem{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  padding:10px 12px;
+  border-radius:14px;
+  border:1px solid rgba(255,255,255,.12);
+  background: rgba(0,0,0,.14);
+  margin-top:10px;
+}
+.overlayName{
+  font-weight:900;
+  color: rgba(234,246,255,.92);
+}
+.overlayCount{
+  font-weight:980;
+  color: var(--o-gold);
+}
+
+.overlayCornerTL{ position:absolute; top:18px; left:18px; }
+.overlayCornerTR{ position:absolute; top:18px; right:18px; }
+.overlayCornerBL{ position:absolute; bottom:18px; left:18px; }
+.overlayCornerBR{ position:absolute; bottom:18px; right:18px; }
